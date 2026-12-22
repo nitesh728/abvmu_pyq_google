@@ -1,0 +1,5 @@
+# Copy this file to android/key.properties for Play Store APK/AAB signing
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=upload-keystore.jks

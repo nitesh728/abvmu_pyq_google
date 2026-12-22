@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "run": {
+    "build": {
+      "mode": "debug",
+      "format": "apk"
+    },
+    "target": "preview"
+  }
+}
