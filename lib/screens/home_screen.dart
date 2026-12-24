@@ -20,10 +20,14 @@ class HomeScreen extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(
-              Icons.local_hospital_rounded,
-              size: 46,
-              color: Color(0xFF7DD3FC),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.asset(
+                'assets/icon/app_icon.png',
+                width: 46,
+                height: 46,
+                fit: BoxFit.cover,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(

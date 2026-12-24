@@ -32,14 +32,13 @@ class AboutScreen extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           children: [
             const SizedBox(height: 8),
-            const Center(
-              child: CircleAvatar(
-                radius: 36,
-                backgroundColor: Color(0xFF1D4ED8),
-                child: Icon(
-                  Icons.local_hospital_rounded,
-                  color: Colors.white,
-                  size: 40,
+            Center(
+              child: ClipOval(
+                child: Image.asset(
+                  'assets/icon/app_icon.png',
+                  width: 72,
+                  height: 72,
+                  fit: BoxFit.cover,
                 ),
               ),
             ),
@@ -59,7 +58,7 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              'ABVMU MBBS PYQ is a student-friendly application designed to help '
+              'MedPYQ is a student-friendly application designed to help '
               'MBBS students access previous-year university examination question '
               'papers in an organized and convenient manner.\n\n'
               'The application provides subject-wise and year-wise navigation '

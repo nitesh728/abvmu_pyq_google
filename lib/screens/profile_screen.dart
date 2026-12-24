@@ -28,20 +28,13 @@ class ProfileScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 28, 16, 24),
       children: [
-        Center(
-          child: Container(
-            width: 84,
-            height: 84,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [Color(0xFF2563EB), Color(0xFF0F1F6E)],
-              ),
-            ),
-            child: const Icon(
-              Icons.local_hospital_rounded,
-              color: Colors.white,
-              size: 46,
+      Center(
+          child: ClipOval(
+            child: Image.asset(
+              'assets/icon/app_icon.png',
+              width: 84,
+              height: 84,
+              fit: BoxFit.cover,
             ),
           ),
         ),

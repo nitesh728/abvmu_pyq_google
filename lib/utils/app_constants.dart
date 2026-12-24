@@ -1,7 +1,7 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'ABVMU MBBS PYQ';
+  static const String appName = 'MedPYQ';
   static const String appSubtitle = 'Previous Year Question Papers';
   static const String profileSubtitle =
       'Previous Year Question Papers for MBBS Students';
