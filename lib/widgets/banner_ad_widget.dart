@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../services/ad_service.dart';
 
-/// Displays one consistent large AdMob banner (320 x 100 dp) at the bottom.
+/// Displays one full-width anchored adaptive AdMob banner across all screens.
 /// Occupies zero space until loaded and collapses cleanly if offline.
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key});
@@ -17,17 +17,20 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   bool _hasStartedLoading = false;
 
   @override
-  void initState() {
-    super.initState();
-    _loadBanner();
-  }
-
-  Future<void> _loadBanner() async {
+  void didChangeDependencies() {
+    super.didChangeDependencies();
     if (_hasStartedLoading) return;
     _hasStartedLoading = true;
+    final width = MediaQuery.sizeOf(context).width;
+    _loadBanner(width);
+  }
+
+  Future<void> _loadBanner(double width) async {
+    final size = await AdService.getAdaptiveBannerSize(width);
+    if (!mounted || size == null) return;
 
     final ad = AdService.createBanner(
-      size: AdSize.largeBanner, // 320 x 100 dp
+      size: size,
       listener: BannerAdListener(
         onAdLoaded: (loadedAd) {
           if (!mounted) {
@@ -82,18 +85,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Divider(height: 1, thickness: 1),
-                Container(
+                SizedBox(
                   width: double.infinity,
                   height: ad.size.height.toDouble(),
-                  alignment: Alignment.center,
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? const Color(0xFF030612)
-                      : Colors.white,
-                  child: SizedBox(
-                    width: ad.size.width.toDouble(),
-                    height: ad.size.height.toDouble(),
-                    child: AdWidget(ad: ad),
-                  ),
+                  child: AdWidget(ad: ad),
                 ),
               ],
             )
