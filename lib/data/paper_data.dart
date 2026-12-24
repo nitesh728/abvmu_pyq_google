@@ -11,6 +11,7 @@ class PaperData {
   /// Example:
   ///   'anatomy_2024': 'assets/pdfs/first_year/anatomy/anatomy_2024.pdf',
   static const Map<String, String> localPdfMap = {
+  'anatomy_2024': 'assets/pdfs/first_year/anatomy/anatomy_2024.pdf',
     // Add bundled PDF paths here when ready for offline distribution.
   };
 
