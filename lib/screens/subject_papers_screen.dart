@@ -3,7 +3,7 @@ import '../data/paper_data.dart';
 import '../models/subject_model.dart';
 import '../services/pdf_service.dart';
 import '../theme/app_theme.dart';
-import '../widgets/banner_ad_widget.dart';
+
 import '../widgets/paper_card.dart';
 
 class SubjectPapersScreen extends StatelessWidget {
@@ -89,10 +89,7 @@ class SubjectPapersScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const SafeArea(
-        top: false,
-        child: BannerAdWidget(),
-      ),
+
     );
   }
 }

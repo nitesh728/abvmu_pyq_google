@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 
 /// Displays locally bundled offline PDF files with zero advertisements.
@@ -20,7 +21,19 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
   int _totalPages = 0;
   int _currentPage = 0;
   String? _errorMessage;
+static const _screenSecurityChannel = MethodChannel('medpyq/screen_security');
 
+@override
+void initState() {
+  super.initState();
+  _screenSecurityChannel.invokeMethod<void>('enable').catchError((_) {});
+}
+
+@override
+void dispose() {
+  _screenSecurityChannel.invokeMethod<void>('disable').catchError((_) {});
+  super.dispose();
+}
   @override
   Widget build(BuildContext context) {
     return Scaffold(

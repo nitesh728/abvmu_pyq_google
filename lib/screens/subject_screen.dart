@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/subject_data.dart';
 import '../models/subject_model.dart';
 import '../theme/app_theme.dart';
-import '../widgets/banner_ad_widget.dart';
+
 import '../widgets/subject_card.dart';
 import 'subject_papers_screen.dart';
 
@@ -109,10 +109,7 @@ class SubjectScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const SafeArea(
-        top: false,
-        child: BannerAdWidget(),
-      ),
+      
     );
   }
 }

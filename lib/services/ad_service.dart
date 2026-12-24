@@ -29,8 +29,8 @@ class AdService {
     }
   }
 
-  static BannerAd createAdaptiveBanner({
-    required AnchoredAdaptiveBannerAdSize size,
+  static BannerAd createBanner({
+    required AdSize size,
     required BannerAdListener listener,
   }) {
     return BannerAd(

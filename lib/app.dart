@@ -42,6 +42,26 @@ class _AbvmuMbbsPyqAppState extends State<AbvmuMbbsPyqApp> {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       home: AppShell(themeProvider: widget.themeProvider),
+      builder: (context, child) {
+        return Column(
+          children: [
+            Expanded(
+              child: MediaQuery.removePadding(
+                context: context,
+                removeBottom: true,
+                child: child ?? const SizedBox.shrink(),
+              ),
+            ),
+            const Material(
+              color: Colors.transparent,
+              child: SafeArea(
+                top: false,
+                child: BannerAdWidget(),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -97,40 +117,31 @@ class _AppShellState extends State<AppShell> {
             ),
           ),
         ),
-        bottomNavigationBar: SafeArea(
-          top: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              NavigationBar(
-                height: 62,
-                selectedIndex: _selectedIndex,
-                backgroundColor: isDark ? AppColors.darkNavBg : Colors.white,
-                indicatorColor: isDark
-                    ? AppColors.purple.withAlpha(72)
-                    : const Color(0xFFE0E7FF),
-                onDestinationSelected: _switchTab,
-                destinations: const [
-                  NavigationDestination(
-                    icon: Icon(Icons.home_outlined),
-                    selectedIcon: Icon(Icons.home_rounded),
-                    label: 'Home',
-                  ),
-                  NavigationDestination(
-                    icon: Icon(Icons.menu_book_outlined),
-                    selectedIcon: Icon(Icons.menu_book_rounded),
-                    label: 'PYQ',
-                  ),
-                  NavigationDestination(
-                    icon: Icon(Icons.person_outline_rounded),
-                    selectedIcon: Icon(Icons.person_rounded),
-                    label: 'Profile',
-                  ),
-                ],
-              ),
-              const BannerAdWidget(),
-            ],
-          ),
+        bottomNavigationBar: NavigationBar(
+          height: 62,
+          selectedIndex: _selectedIndex,
+          backgroundColor: isDark ? AppColors.darkNavBg : Colors.white,
+          indicatorColor: isDark
+              ? AppColors.purple.withAlpha(72)
+              : const Color(0xFFE0E7FF),
+          onDestinationSelected: _switchTab,
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home_rounded),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.menu_book_outlined),
+              selectedIcon: Icon(Icons.menu_book_rounded),
+              label: 'PYQ',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline_rounded),
+              selectedIcon: Icon(Icons.person_rounded),
+              label: 'Profile',
+            ),
+          ],
         ),
       ),
     );

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../services/ad_service.dart';
 
-/// Displays an anchored adaptive AdMob banner at the bottom of the screen.
-/// Hides gracefully when offline or if loading fails.
+/// Displays one consistent large AdMob banner (320 x 100 dp) at the bottom.
+/// Occupies zero space until loaded and collapses cleanly if offline.
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key});
 
@@ -14,29 +14,20 @@ class BannerAdWidget extends StatefulWidget {
 class _BannerAdWidgetState extends State<BannerAdWidget> {
   BannerAd? _bannerAd;
   bool _isLoaded = false;
-  bool _isLoading = false;
-  double? _lastWidth;
+  bool _hasStartedLoading = false;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final width = MediaQuery.sizeOf(context).width;
-    if (_lastWidth == width || _isLoading) return;
-    _lastWidth = width;
-    _loadBanner(width);
+  void initState() {
+    super.initState();
+    _loadBanner();
   }
 
-  Future<void> _loadBanner(double width) async {
-    _isLoading = true;
-    final size = await AdService.getAdaptiveBannerSize(width);
-    if (!mounted || size == null) {
-      _isLoading = false;
-      return;
-    }
+  Future<void> _loadBanner() async {
+    if (_hasStartedLoading) return;
+    _hasStartedLoading = true;
 
-    _bannerAd?.dispose();
-    final ad = AdService.createAdaptiveBanner(
-      size: size,
+    final ad = AdService.createBanner(
+      size: AdSize.largeBanner, // 320 x 100 dp
       listener: BannerAdListener(
         onAdLoaded: (loadedAd) {
           if (!mounted) {
@@ -46,7 +37,6 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
           setState(() {
             _bannerAd = loadedAd as BannerAd;
             _isLoaded = true;
-            _isLoading = false;
           });
         },
         onAdFailedToLoad: (failedAd, _) {
@@ -55,12 +45,21 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
           setState(() {
             _bannerAd = null;
             _isLoaded = false;
-            _isLoading = false;
           });
         },
       ),
     );
-    await ad.load();
+
+    try {
+      await ad.load();
+    } catch (_) {
+      ad.dispose();
+      if (!mounted) return;
+      setState(() {
+        _bannerAd = null;
+        _isLoaded = false;
+      });
+    }
   }
 
   @override
@@ -74,8 +73,6 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     final ad = _bannerAd;
     final hasAd = _isLoaded && ad != null;
 
-    // Occupies strictly ZERO space until an ad actually loads.
-    // As soon as onAdLoaded fires, it expands smoothly to the exact adaptive banner height.
     return AnimatedSize(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,

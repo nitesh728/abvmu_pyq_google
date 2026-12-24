@@ -3,7 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 import '../theme/theme_provider.dart';
 import '../utils/app_constants.dart';
-import '../widgets/banner_ad_widget.dart';
+
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.themeProvider});
@@ -100,10 +100,7 @@ class SettingsScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const SafeArea(
-        top: false,
-        child: BannerAdWidget(),
-      ),
+
     );
   }
 }
